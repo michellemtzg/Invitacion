@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Partiful Clone</title>
+  <style>
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#f3f4f6; font-family:system-ui,sans-serif; overflow:hidden; }
+    .card { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; background:#fff; padding:28px; border-radius:20px; width:min(760px,92vw); box-shadow:0 20px 50px rgba(0,0,0,.12); }
+    .cover { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; background:#111; }
+    .rsvp { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; }
+    button { padding:12px; border:0; border-radius:12px; font-weight:600; cursor:pointer; background:#eef2ff; }
+    .host { display:flex; align-items:center; gap:10px; margin-top:14px; font-size:14px; color:#4b5563; }
+    #noBtn { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <h1 style="margin:0 0 8px;">Me guardas un lugar junto a ti y Oreo???</h1>
+      <p style="margin:0; color:#374151;">jueves, 24 de dic · 9:00pm</p>
+      <div class="host"><span>Lugar:</span> <strong>Casa de tu mami</strong></div>
+      <div class="rsvp">
+        <button onclick="lanzarChispitas()">Voy</button>
+        <button onclick="alert('Anotado')">Tal vez voy</button>
+        <button id="noBtn" onmouseover="mover()">No puedo</button>
+      </div>
+    </div>
+    <img class="cover" src="Invitacion.jpg" alt="Portada" />
+  </div>
+
+  <script>
+    function mover() {
+      const b = document.getElementById("noBtn");
+      const x = Math.random() * 140 - 70;
+      const y = Math.random() * 90 - 45;
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function lanzarChispitas() {
+      const emojis = ["✨", "✦", "⭐", "💫", "🎉"];
+      for (let i = 0; i < 32; i++) {
+        const spark = document.createElement("span");
+        spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        spark.style.position = "fixed";
+        spark.style.left = "50%";
+        spark.style.top = "50%";
+        spark.style.fontSize = (16 + Math.random() * 18) + "px";
+        spark.style.pointerEvents = "none";
+        spark.style.zIndex = "9999";
+        spark.style.transition = "transform 900ms ease-out, opacity 900ms ease-out";
+        document.body.appendChild(spark);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 90 + Math.random() * 230;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+
+        requestAnimationFrame(() => {
+          spark.style.transform = `translate(${dx}px, ${dy}px) scale(1.25)`;
+          spark.style.opacity = "0";
+        });
+
+        setTimeout(() => spark.remove(), 950);
+      }
+    }
+  </script>
+</body>
+</html>
